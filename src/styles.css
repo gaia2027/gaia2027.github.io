@@ -2138,8 +2138,16 @@ p {
 }
 
 .registration-howto {
+  margin: 0;
+  padding-left: 20px;
   color: #b42318;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.registration-howto li + li {
+  margin-top: 4px;
 }
 
 .registration-actions {
