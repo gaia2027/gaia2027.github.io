@@ -64,7 +64,7 @@ export function AuthPage() {
       })
       if (error) throw error
       if (data.session) {
-        navigate('/account', { replace: true })
+        navigate(destination, { replace: true })
       } else {
         setMessage('Registration received. Please check your email to confirm your account, then sign in.')
       }

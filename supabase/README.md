@@ -18,6 +18,19 @@ select id from auth.users where email = 'YOUR_ADMIN_EMAIL';
 
 Passwords remain in Supabase Auth and are never readable by the website or administrator. The storage bucket is private, submissions are limited to 20 MB, users can access only their own profile/files, and administrators can read all submissions and create signed download links.
 
+## Conference registration and payment
+
+Before deploying this UI, run `migrations/202611300001_conference_registrations.sql` in SQL Editor. It adds `conference_registrations` and `save_conference_registration`; it does not delete existing data. Re-running the script is safe for this schema.
+
+- Save calls one transaction to save the profile and conference registration. The database assigns an immutable numeric ID, displayed as `GAIA2027-000001`. One account has one registration; browser preview IDs are not imported or treated as official registrations.
+- Only verified signed-in accounts may save. The login email is read from Auth by the database, not accepted from the form. Participants can read only their own registrations; organizers with the existing admin role can read all. Participants cannot change IDs or payment status.
+- Payments take place on the university site. There is no payment callback. The email button opens a draft in the participant's mail application; the participant must attach the university receipt and send it. It does not send an automatic email or prove payment.
+- Payment remains `pending` until an organizer checks the university receipt. The existing Admin Dashboard has not been expanded with payment controls. An authorized project administrator can set `payment_status` to `paid` for the exact verified registration in Supabase Table Editor. Never mark paid based only on a link click, draft or participant assertion.
+- Collect receipts in the secretary's mailbox and reconcile registration ID, name, receipt number and amount for Finance. A receipt ledger/export and automatic collection emails are not part of this release.
+- A verified paid registration cannot change its participant category through the participant form; other personal details remain editable.
+
+Local database regression check (no live data): `node tests/conference-registration.test.mjs`. Its temporary PGlite dependency setup is documented in that file; it is not a website dependency.
+
 ## Submission confirmation email
 
 The function source is `functions/send-submission-confirmation/index.ts`. It sends only to the signed-in user's verified account email and reads the submitted paper title and name from Supabase rather than trusting browser-supplied email content.

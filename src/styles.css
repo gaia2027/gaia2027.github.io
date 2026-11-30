@@ -2137,6 +2137,11 @@ p {
   color: var(--muted);
 }
 
+.registration-howto {
+  color: #b42318;
+  font-weight: 700;
+}
+
 .registration-actions {
   display: grid;
   gap: 18px;

@@ -28,10 +28,11 @@ export function RegistrationPage() {
               ))}
             </ul>
             <p className="registration-note">{registration.note}</p>
+            <p className="registration-howto"><strong>Click Online Registration and sign in or create an account. Complete your personal information, select your participant category, and click Save. Then pay via CityUHK by selecting ACE GAIA2027 (Ref 307). After payment, enter your receipt number and amount in Account, click Email Your Receipt to the Conference Secretary, attach your receipt, and send the email.</strong></p>
           </div>
           <div className="registration-actions" aria-label="Registration links">
             {registration.actions.map((action) => (
-              <Link className="pill-action-link" key={action.label} to={action.href}>
+              <Link className="pill-action-link" key={action.label} to="/account">
                 <span className="pill-link-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <path d="M7 17 17 7M9 7h8v8" />
