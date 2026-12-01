@@ -3,12 +3,12 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageFrame } from '../components/PageFrame'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
-type AuthMode = 'login' | 'register'
+type AuthMode = 'login' | 'register' | 'forgot'
 type LocationState = { from?: string }
 
 export function AuthPage() {
   const [searchParams] = useSearchParams()
-  const [mode, setMode] = useState<AuthMode>(searchParams.get('mode') === 'register' ? 'register' : 'login')
+  const [mode, setMode] = useState<AuthMode>(searchParams.get('mode') === 'register' ? 'register' : searchParams.get('mode') === 'forgot' ? 'forgot' : 'login')
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -29,12 +29,12 @@ export function AuthPage() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!supabase) return
+    if (!supabase || busy) return
     if (mode === 'register' && (!firstName.trim() || !lastName.trim())) {
       setMessage('Please enter your first name and last name.')
       return
     }
-    if (password.length < 8) {
+    if (mode !== 'forgot' && password.length < 8) {
       setMessage('Password must contain at least 8 characters.')
       return
     }
@@ -46,6 +46,15 @@ export function AuthPage() {
     setBusy(true)
     setMessage('')
     try {
+      if (mode === 'forgot') {
+        const appBaseUrl = new URL(import.meta.env.BASE_URL, window.location.origin)
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: new URL('reset-password/', appBaseUrl).toString(),
+        })
+        if (error) throw error
+        setMessage('If an account exists for this email, you will receive a password reset link. Please check your inbox and spam folder. If needed, wait at least 60 seconds before requesting another link.')
+        return
+      }
       if (mode === 'login') {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
@@ -80,8 +89,8 @@ export function AuthPage() {
       <section className="utility-page page-width" data-reveal>
         <div className="utility-heading">
           <p className="section-kicker">PARTICIPANT ACCOUNT</p>
-          <h1>{mode === 'login' ? 'Sign in' : 'Create your account'}</h1>
-          <p>Use your email and password to manage your profile and GAIA 2027 submission.</p>
+          <h1>{mode === 'forgot' ? 'Forgot your password?' : mode === 'login' ? 'Sign in' : 'Create your account'}</h1>
+          <p>{mode === 'forgot' ? 'Enter your account email to receive a password reset link.' : 'Use your email and password to manage your profile and GAIA 2027 submission.'}</p>
         </div>
 
         {!isSupabaseConfigured ? (
@@ -92,8 +101,8 @@ export function AuthPage() {
         ) : (
           <div className="auth-panel">
             <div className="auth-tabs" role="tablist" aria-label="Account access">
-              <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => switchMode('login')}>Sign in</button>
-              <button type="button" className={mode === 'register' ? 'is-active' : ''} onClick={() => switchMode('register')}>Register</button>
+              <button type="button" className={mode === 'login' ? 'is-active' : ''} disabled={busy} onClick={() => switchMode('login')}>Sign in</button>
+              <button type="button" className={mode === 'register' ? 'is-active' : ''} disabled={busy} onClick={() => switchMode('register')}>Register</button>
             </div>
 
             <form className="utility-form" onSubmit={handleSubmit}>
@@ -107,10 +116,10 @@ export function AuthPage() {
                 <span>Email</span>
                 <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
               </label>
-              <label>
+              {mode !== 'forgot' ? <label>
                 <span>Password</span>
                 <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={8} required />
-              </label>
+              </label> : null}
               {mode === 'register' ? (
                 <label>
                   <span>Confirm password</span>
@@ -121,8 +130,10 @@ export function AuthPage() {
               {message ? <p className="form-message" role="status">{message}</p> : null}
               <button className="pill-action-link utility-primary-button" type="submit" disabled={busy}>
                 <span className="pill-link-icon" aria-hidden="true">→</span>
-                <strong>{busy ? 'Please wait...' : mode === 'login' ? 'Sign in' : 'Register'}</strong>
+                <strong>{busy ? 'Please wait...' : mode === 'forgot' ? 'Send reset link' : mode === 'login' ? 'Sign in' : 'Register'}</strong>
               </button>
+              {mode === 'login' ? <button type="button" className="auth-text-button" disabled={busy} onClick={() => switchMode('forgot')}>Forgot password?</button> : null}
+              {mode === 'forgot' ? <button type="button" className="auth-text-button" disabled={busy} onClick={() => switchMode('login')}>Back to sign in</button> : null}
             </form>
           </div>
         )}

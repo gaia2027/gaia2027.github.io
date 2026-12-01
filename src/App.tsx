@@ -9,6 +9,7 @@ import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
 import { ProgramPage } from './pages/ProgramPage'
 import { RegistrationPage } from './pages/RegistrationPage'
+import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { SubmissionPage } from './pages/SubmissionPage'
 import { WorkshopPage } from './pages/WorkshopPage'
 import { ViewportReveal } from './components/ViewportReveal'
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/program" element={<ProgramPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<AuthPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute><AdminPage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />

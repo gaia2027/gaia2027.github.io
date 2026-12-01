@@ -126,7 +126,10 @@ export function RegistrationPayment({ userId, email, profile, profileFields }: {
             </label>
           </div>
           <p><strong>Early-bird fee:</strong> HK$ {options[category].amount.toLocaleString('en-HK')}</p>
-          <button type="submit" className="pill-action-link utility-primary-button" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
+          <div className="payment-link-row">
+            <button type="submit" className="pill-action-link utility-primary-button" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
+            <strong className="payment-event-warning">Please save your registration details before proceeding to Step 2 for payment.</strong>
+          </div>
           </fieldset>
         </form>
       ) : registration && <div className="payment-summary">

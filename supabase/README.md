@@ -18,6 +18,22 @@ select id from auth.users where email = 'YOUR_ADMIN_EMAIL';
 
 Passwords remain in Supabase Auth and are never readable by the website or administrator. The storage bucket is private, submissions are limited to 20 MB, users can access only their own profile/files, and administrators can read all submissions and create signed download links.
 
+## Password reset
+
+No SQL migration or new Edge Function is required. The login page's **Forgot password?** form calls Supabase Auth and uses the existing Auth SMTP configuration (not the submission-confirmation function).
+
+Before production use, add the following exact URLs in **Authentication > URL Configuration > Redirect URLs** without removing existing entries:
+
+- `https://gaia2027.github.io/reset-password/`
+- `http://127.0.0.1:5173/reset-password/` (local preview)
+- `http://localhost:5173/reset-password/` (if using localhost)
+
+Keep Site URL as `https://gaia2027.github.io/`. In **Authentication > Email Templates > Reset Password**, the reset button must use `{{ .ConfirmationURL }}` so Supabase verifies the one-time link and redirects to the requested page. Do not link directly to the website without verification. See [Supabase password recovery](https://supabase.com/docs/guides/auth/passwords) and [redirect URL configuration](https://supabase.com/docs/guides/auth/redirect-urls).
+
+The reset page uses the existing implicit Auth flow, verifies that the recovery callback produced a session, and calls `updateUser({ password })`. Invalid/expired links cannot reuse an unrelated existing session. After success the user stays signed in; subsequent logins use the new password. If the reset page is reloaded after its URL tokens have been consumed, request a new reset email. Passwords are not added to application tables or logs.
+
+Local regression: `node tests/password-reset-flow.mjs` (mocked Auth requests, no real emails or password changes). Before announcing the feature as operational, request one reset for an organizer-controlled test account, confirm the email arrives and opens the correct page, set a new password, then verify sign-in with it. Do not use a participant's account for testing.
+
 ## Conference registration and payment
 
 Before deploying this UI, run `migrations/202611300001_conference_registrations.sql` in SQL Editor. It adds `conference_registrations` and `save_conference_registration`; it does not delete existing data. Re-running the script is safe for this schema.

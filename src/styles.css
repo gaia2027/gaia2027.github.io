@@ -4046,6 +4046,18 @@ p {
   border-color: var(--blue);
 }
 
+.auth-text-button {
+  justify-self: start;
+  padding: 0;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .utility-form {
   display: grid;
   gap: 24px;
