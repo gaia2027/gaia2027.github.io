@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Matthew Coop",
+    "affiliation": "University College London",
+    "topic": "Developments in the Contact Mechanics of Coarse Grained Geomaterials",
+    "portrait": "assets/speakers/matthew-coop.jpeg",
+    "abstract": [
+      "A correct discrete numerical model of a coarse grained geomaterial requires the particle shapes, the soil fabric and also and accurate contact mechanics. While we have made very significant progress on the shapes and fabric, the contact mechanics has received much less attention, which is in part because we need new apparatus to measure it. The lecture will describe new types of apparatus that have been developed initially at City University Hong Kong and now at University College London, where the second generation is currently being commissioned and operated. These apparatus permit a full investigation of contact mechanics following any loading path and from the initial contact stiffness at less than a micron displacement up to sliding failure or major particle damage at displacements up to millimetres; the apparatus are therefore the particulate equivalent of the stress path triaxial at the continuum scale. Results will be presented from a wide range of geomaterials showing how the behaviour at particle contacts is very far from that commonly assumed in discrete numerical analyses and that damage at the contacts is much more prevalent than had been assumed."
+    ],
+    "biography": [
+      "Matthew has over 40 years’ experience, focussing on research into the behaviour of soils and weak rocks as revealed through high quality laboratory testing. Following a few years’ industrial practice in offshore foundations and his Doctorate at Oxford University with Professor Peter Wroth he embarked on an academic career starting at City University London, before moving to Imperial College in 2000. He then spent six years the City University of Hong Kong, returning to University College London in 2016. His recent work has moved away from traditional laboratory testing towards micro-mechanically based approaches, developing new forms of testing for individual soil and rock particles. He is the author of about 140 journal papers, cited about 12000 times and with his various co-authors he has been awarded ten major prizes for his papers. He delivered the 2004 Géotechnique Lecture and the 2023 Bishop Lecture, was the editor in chief of Géotechnique from 2020-2023 and also the founding Editor of Géotechnique Letters from 2011-2014. From 2017-2025 he was chair of ISSMGE Technical Committee 101 for Laboratory Stress Strain Strength Testing of Geomaterials."
+    ]
+  },
+  {
+    "name": "Hehua Zhu",
+    "affiliation": "Tongji University",
+    "topic": "To be announced",
+    "portrait": "assets/speakers/hehua-zhu.jpeg",
+    "biography": [
+      "Hehua Zhu is a Distinguished Professor at Tongji University and a registered civil engineer (geotechnical). He received his PhD in Structural Engineering, specialising in underground structures, from Tongji University in 1989. He serves as Director of the Engineering Research Center of Civil Information Technology of the Ministry of Education and leads the tunnelling and underground construction discipline at Tongji University.",
+      "His teaching and research have focused on tunnels and underground space for more than 30 years. He has led a National 973 Programme project as Chief Scientist and founded the international journal Underground Space."
+    ]
+  },
+  {
+    "name": "Wei Wu",
+    "affiliation": "The Hong Kong University of Science and Technology",
+    "topic": "Recent research on fast granular flow",
+    "portrait": "assets/speakers/wei-wu.jpeg",
+    "abstract": [
+      "Granular materials may show both solid-like and fluid-like behaviour. Modelling phase transition between solid and fluid is a longstanding problem. While the solid-like behaviour is well served by the numerous constitutive models for soils, it is less so for the fluid-like behaviour. We present a constitutive model based on the decomposition of stress and stress rate into two parts, a frictional (solid-like, rate independent) part and a collisional (fluid-like, rate dependent) part. Our constitutive model captures the salient behaviour of fast granular flow with smooth transition between the solid-like and fluid-like behaviour. The constitutive model is implemented in a SPH code. Some boundary value problems are solved, and the numerical results are compared with data from the literature.",
+      "Settling of particles under gravity poses major problem in generating homogeneous deformation for fast granular flow. We produce a uniform sand-fluid mixture by making use of heavy fluid with neutral buoyancy for natural sand particles. The rheology of the mixture is studied in a Taylor-Couette device."
+    ],
+    "biography": [
+      "Prof. Wu is a chair professor of the Department of Civil and Environmental Engineering, the Hong Kong University of Science and Technology. He received his BEng from Wuhan University, China in 1982, MSc from Xian University of Technology, China in 1985, PhD from Karlsruhe University, Germany in 1992.",
+      "Afterwards, Dr. Wu entered the cut-and-thrust world of engineering consulting. He joined Lahmeyer International Ltd in Frankfurt, Germany in 1992. In 2002, Dr. Wu moved to Electrowatt Infra Ltd in Zurich, Switzerland. During his time in Frankfurt and Zurich, Dr. Wu had worked on some major tunnel projects of the world, e.g. Metro Athens, Greece and Gotthard Base Tunnel, Switzerland.",
+      "In 2003, he was offered the chair professor at BOKU University, Vienna, Austria. Prof. Wu is the editor-in-chief of Acta Geotechnica. He has coordinated some large research projects funded by the European Commission. In 2024, Prof. Wu received the prestigious Advanced Grant from the European Research Council."
+    ]
+  },
+  {
+    "name": "Catherine O’Sullivan",
+    "affiliation": "Imperial College London",
+    "topic": "Penetration of Polymer Fluids in Sand: A micro-to-macro case study",
+    "portrait": "assets/speakers/catherine-osullivan.jpeg",
+    "abstract": [
+      "Polymer support fluids present an alternative to bentonite to enable construction of bored piles and diaphragm walls.  The role of these fluids is to maintain the required deep and narrow excavations open before the final structure is installed.  Despite the logistical advantages of polymer fluids over bentonite, their uptake in the construction industry internationally has been limited by poor understanding of the penetration behaviour of these fluids in soil.  These fluids are non-Newtonian; their velocity varies with fluid shear strain rate.  They are also viscoelastic.  A recent EPSRC funded collaboration has exploited high resolution computational fluid dynamics, micro-fluidics and pore-network modelling to advance understanding.  This talk will explain how fundamental numerical modelling can be used to explain mechanisms to improve understanding and hence confidence in using these fluids in-situ.  Pore network modelling is shown to be a pragmatic tool to link the non-Newtonian rheology of these fluids to continuum scale penetration analyses that can inform temporary works design in geotechnical engineering."
+    ],
+    "biography": [
+      "Catherine O’Sullivan is a Professor in Particulate Soil Mechanics at Imperial College London where she is also the Head of the Geotechnics Section within the Department of Civil and Environmental Engineering and Associate Dean for Equality, Diversity, and Inclusivity within the Faculty of Engineering. Originally from Ireland, she obtained her PhD from the University of California at Berkeley. Her research has examined soil behaviour focussing on the particulate scale.  Catherine has authored a textbook on the use of discrete element modelling in geomechanics and has authored/co-authored over 130 contributions to international journals.  She collaborated with Prof. Jim Mitchell and Prof. Kenichi Soga on the 4th edition of the seminal textbook Fundamentals of Soil Behavior which was published in 2025.  The numerous keynote / plenary lectures she has given include a state of the art lecture at the 21st ICSMGE  in 2027, the 2023 Alert Lecture  and the 2015 Géotechnique lecture Funding for her post-graduate studies and research has been provided by the Fulbright Programme, the O’Reilly Foundation, IRCSET, the EPSRC, the ICE, the Leverhulme Trust and ARUP. Catherine is Editor in Chief of the ASCE Journal of Geotechnical and Geoenvironmental Engineering and was awarded the 2026 Richard R. Torrens Award for her contributions to the ASCE publications program."
+    ]
+  },
+  {
+    "name": "Itai Einav",
+    "affiliation": "The University of Sydney",
+    "topic": "Clays from micro to macro",
+    "portrait": "assets/speakers/itai-einav.jpeg",
+    "abstract": [
+      "In geomechanics, closing the loop between microscale experiments and macroscale models has largely centred on sands. This talk extends that endeavour to clays through two complementary developments. First, I will present Terracotta, a hydrodynamic constitutive model developed with Max Wiebicke and Filippo Masi at the University of Sydney. Its central ingredient is the distinction between two temperatures: one characterising microscopic thermal motions, the other the mesoscopic fluctuations of clay aggregates. Accounting for energy transfer across these scales enables the model to capture a broad range of rate-dependent deformations, including creep, stress relaxation and transient responses to changes in loading rate, with applications extending to clay-rich fault gouges. It also reveals “apparent rate-independence”: nearly identical stress–strain curves can conceal a memory of loading rate that emerges during subsequent relaxation. Second, I will describe recent work led by François Guillard and Viet Khuyen Bui in Sydney, in collaboration with Kenichi Soga at Berkeley, using synchrotron small-angle X-ray scattering to measure spatially resolved clay particle alignment in situ during steady and transient extrusion. A single kinematic evolution equation captures the measured fabric changes; parameters calibrated in steady extrusion predict transient expansion-induced reorientation without further adjustment. These developments open new opportunities to connect experiments and predictive models across scales in clays, pastes and suspensions."
+    ],
+    "biography": [
+      "After completing his PhD at the Technion, Israel, in 2002, Itai Einav moved to the University of Western Australia for his postdoc. In 2005, he joined the University of Sydney as a Senior Lecturer and was promoted to Full Professor in 2012. While in Sydney, he has served as the Director of the Sydney Centre in Geomechanics and Mining Materials (SciGEM). His research is guided by a passion for bridging physics and engineering. This interdisciplinary focus has enabled him to make significant contributions across both domains while developing a versatile toolkit of theoretical, computational, and experimental methods. Building on this foundation, Itai has advanced research in areas such as geomechanics, granular physics, geophysics, solid and fluid mechanics, and minerals processing, as well as in interdisciplinary collaborations at the interface with the arts."
+    ]
+  }
+]

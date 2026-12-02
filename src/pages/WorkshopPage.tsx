@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { KeynoteCarousel } from '../components/KeynoteCarousel'
+import { KeynoteSpeakers } from '../components/KeynoteSpeakers'
 import { PageFrame } from '../components/PageFrame'
 import { TimelinePanel } from '../components/TimelinePanel'
 import { conference } from '../content/conference'
@@ -25,7 +26,7 @@ export function WorkshopPage() {
             <h2>Keynote Speakers</h2>
           </div>
         </div>
-        <KeynoteCarousel speakers={conference.workshop.speakers} />
+        <KeynoteSpeakers speakers={conference.workshop.speakers} />
       </section>
 
       <section className="speakers-section page-width">

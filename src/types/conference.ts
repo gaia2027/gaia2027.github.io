@@ -29,6 +29,9 @@ export type Speaker = {
   name: string
   affiliation: string
   topic: string
+  portrait?: string
+  abstract?: string[]
+  biography?: string[]
 }
 
 export type ProgramDay = {
