@@ -79,6 +79,7 @@ try {
   await dialog.waitFor({ state: 'hidden' })
   for (const width of [1600, 1440, 1100, 768, 600, 390]) {
     await page.setViewportSize({ width, height: 1000 })
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     await grid.evaluate(e => e.scrollTo({ left: 0, behavior: 'instant' }))
     const geometry = await grid.evaluate(e => {
       const first = e.firstElementChild.getBoundingClientRect()
