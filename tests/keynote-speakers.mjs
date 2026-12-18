@@ -51,12 +51,7 @@ try {
     const dialog = page.getByRole('dialog', { name, exact: true })
     await dialog.waitFor()
     assert.ok((await dialog.locator('section[aria-label="Biography"]').innerText()).length > 120)
-    if (name === 'Hehua Zhu') {
-      assert.equal(await dialog.locator('section[aria-label="Abstract"]').count(), 0)
-      assert.ok((await dialog.innerText()).includes('The lecture title and abstract will be announced later.'))
-    } else {
-      assert.ok((await dialog.locator('section[aria-label="Abstract"]').innerText()).length > 400)
-    }
+    assert.ok((await dialog.locator('section[aria-label="Abstract"]').innerText()).length > 400)
     if (name === 'Matthew Coop') await dialog.screenshot({ path: 'output/keynote-speaker-details.local.png' })
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
