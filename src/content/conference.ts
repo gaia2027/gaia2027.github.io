@@ -1,5 +1,6 @@
 import type { ConferenceContent } from '../types/conference'
 import keynoteSpeakers from './keynote-speakers.json'
+import invitedSpeakers from './invited-speakers.json'
 
 export const conference: ConferenceContent = {
   identity: {
@@ -198,11 +199,7 @@ export const conference: ConferenceContent = {
       'Geotechnical infrastructure monitoring using novel remote sensing techniques',
     ],
     speakers: keynoteSpeakers,
-    invitedSpeakers: Array.from({ length: 6 }, (_, index) => ({
-      name: `Invited speaker ${String(index + 1).padStart(2, '0')}`,
-      affiliation: 'To be announced',
-      topic: 'Profile, portrait and lecture title will be added after confirmation.',
-    })),
+    invitedSpeakers,
     venue: [
       {
         label: 'Host',

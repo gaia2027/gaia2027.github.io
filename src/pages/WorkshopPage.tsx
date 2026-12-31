@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import { KeynoteCarousel } from '../components/KeynoteCarousel'
-import { KeynoteSpeakers } from '../components/KeynoteSpeakers'
 import { PageFrame } from '../components/PageFrame'
+import { SpeakerCarousel } from '../components/SpeakerCarousel'
 import { TimelinePanel } from '../components/TimelinePanel'
 import { conference } from '../content/conference'
 
@@ -26,7 +25,7 @@ export function WorkshopPage() {
             <h2>Keynote Speakers</h2>
           </div>
         </div>
-        <KeynoteSpeakers speakers={conference.workshop.speakers} />
+        <SpeakerCarousel speakers={conference.workshop.speakers} kind="keynote" />
       </section>
 
       <section className="speakers-section page-width">
@@ -35,7 +34,7 @@ export function WorkshopPage() {
             <h2>Invited Speakers</h2>
           </div>
         </div>
-        <KeynoteCarousel speakers={conference.workshop.invitedSpeakers} invited />
+        <SpeakerCarousel speakers={conference.workshop.invitedSpeakers} kind="invited" />
       </section>
 
       <TimelinePanel

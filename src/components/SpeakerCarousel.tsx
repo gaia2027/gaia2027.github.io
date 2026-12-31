@@ -4,7 +4,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 import { SpotlightCard } from './SpotlightCard'
 import './keynote-speakers.css'
 
-export function KeynoteSpeakers({ speakers }: { speakers: Speaker[] }) {
+export function SpeakerCarousel({ speakers, kind }: { speakers: Speaker[]; kind: 'keynote' | 'invited' }) {
+  const titleId = `${kind}-detail-name`
   const [selected, setSelected] = useState<Speaker | null>(null)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
@@ -73,7 +74,7 @@ export function KeynoteSpeakers({ speakers }: { speakers: Speaker[] }) {
     <div className="keynote-speakers" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onPointerDown={() => setFocused(false)}
       onFocus={event => setFocused(event.target.matches(':focus-visible'))} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
-      <div ref={track} className="keynote-speaker-grid" aria-label="Confirmed keynote speakers" tabIndex={0}
+      <div ref={track} className="keynote-speaker-grid" aria-label={`Confirmed ${kind} speakers`} tabIndex={0}
         onPointerDown={stopScrolling} onWheel={stopScrolling} onKeyDown={stopScrolling}>
         {speakers.map((speaker) => (
           <SpotlightCard className="keynote-speaker-card" key={speaker.name}>
@@ -87,11 +88,11 @@ export function KeynoteSpeakers({ speakers }: { speakers: Speaker[] }) {
           </SpotlightCard>
         ))}
       </div>
-      <div className="keynote-speaker-controls" aria-label="Keynote carousel controls">
-        <button type="button" aria-label="Previous keynote speaker" onClick={() => advance(-1)}>←</button>
-        <button type="button" aria-label="Next keynote speaker" onClick={() => advance(1)}>→</button>
+      <div className="keynote-speaker-controls" aria-label={`${kind} carousel controls`}>
+        <button type="button" aria-label={`Previous ${kind} speaker`} onClick={() => advance(-1)}>←</button>
+        <button type="button" aria-label={`Next ${kind} speaker`} onClick={() => advance(1)}>→</button>
       </div>
-      <dialog ref={dialog} className="keynote-speaker-dialog" aria-labelledby="keynote-detail-name" onClose={() => setSelected(null)}>
+      <dialog ref={dialog} className="keynote-speaker-dialog" aria-labelledby={titleId} onClose={() => setSelected(null)}>
         <form method="dialog" className="keynote-dialog-controls">
           <button type="submit" className="pill-action-link">Close <span aria-hidden="true">×</span></button>
         </form>
@@ -99,8 +100,8 @@ export function KeynoteSpeakers({ speakers }: { speakers: Speaker[] }) {
           <div className="keynote-dialog-header">
             <img src={`${import.meta.env.BASE_URL}${selected.portrait}`} alt={selected.name} />
             <div>
-              <p className="card-label">KEYNOTE SPEAKER</p>
-              <h2 id="keynote-detail-name">{selected.name}</h2>
+              <p className="card-label">{kind.toUpperCase()} SPEAKER</p>
+              <h2 id={titleId}>{selected.name}</h2>
               <p>{selected.affiliation}</p>
             </div>
           </div>

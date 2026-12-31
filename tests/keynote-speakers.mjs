@@ -4,13 +4,14 @@ import { pathToFileURL } from 'node:url'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE_PATH ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright')
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const names = ['Matthew Coop', 'Hehua Zhu', 'Wei Wu', 'Catherine O’Sullivan', 'Itai Einav']
+const invitedNames = ['Chao-Sheng Tang', 'Jie Zhang', 'Xia Li', 'Yifei Cui', 'Yu Huang']
 const errors = []
 try {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, reducedMotion: 'reduce' })
   page.on('pageerror', error => errors.push(error.message))
   await page.route('https://*.supabase.co/**', route => route.abort())
   await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:5173'}/workshop`)
-  const grid = page.locator('.keynote-speaker-grid')
+  const grid = page.getByLabel('Confirmed keynote speakers', { exact: true })
   await grid.scrollIntoViewIfNeeded()
   assert.deepEqual(await grid.locator('h3').allTextContents(), names)
   assert.equal(await grid.getByText(/KEYNOTE \d+/).count(), 0)
@@ -57,8 +58,24 @@ try {
     await dialog.waitFor({ state: 'hidden' })
     assert.equal(await button.evaluate(e => e === document.activeElement), true)
   }
-  assert.equal(await page.locator('[aria-label="Invited speaker groups"] .keynote-carousel-slide').count(), 2)
-  assert.equal(await page.locator('[aria-label="Invited speaker groups"] .spotlight-card').count(), 6)
+  const invited = page.getByLabel('Confirmed invited speakers', { exact: true })
+  assert.deepEqual(await page.locator('.speakers-section h2').allTextContents(), ['Keynote Speakers', 'Invited Speakers'])
+  assert.deepEqual(await invited.locator('h3').allTextContents(), invitedNames)
+  const keynotePosition = await grid.evaluate(e => e.scrollLeft)
+  await page.getByRole('button', { name: 'Next invited speaker' }).click()
+  assert.ok(await invited.evaluate(e => e.scrollLeft > 50))
+  assert.equal(await grid.evaluate(e => e.scrollLeft), keynotePosition)
+  for (const name of invitedNames) {
+    await invited.getByRole('button', { name: `View details for ${name}` }).click()
+    const details = page.getByRole('dialog', { name, exact: true })
+    await details.waitFor()
+    assert.equal(await details.locator('.card-label').textContent(), 'INVITED SPEAKER')
+    assert.ok((await details.locator('section[aria-label="Abstract"]').innerText()).length > 400)
+    assert.ok((await details.locator('section[aria-label="Biography"]').innerText()).length > 120)
+    await details.locator('img').evaluate(img => img.decode())
+    await page.keyboard.press('Escape')
+    await details.waitFor({ state: 'hidden' })
+  }
   await page.setViewportSize({ width: 390, height: 844 })
   await grid.scrollIntoViewIfNeeded()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
@@ -95,7 +112,7 @@ try {
   auto.on('pageerror', error => errors.push(error.message))
   await auto.route('https://*.supabase.co/**', route => route.abort())
   await auto.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:5173'}/workshop`)
-  const autoGrid = auto.locator('.keynote-speaker-grid')
+  const autoGrid = auto.getByLabel('Confirmed keynote speakers', { exact: true })
   await autoGrid.scrollIntoViewIfNeeded()
   await auto.waitForFunction(() => document.querySelector('.keynote-speaker-grid').scrollLeft > 50, null, { timeout: 7000 })
   await autoGrid.hover()
@@ -112,7 +129,7 @@ try {
   await auto.mouse.move(0, 0)
   await auto.waitForFunction(position => Math.abs(document.querySelector('.keynote-speaker-grid').scrollLeft - position) > 50, clickedPosition, { timeout: 7000 })
   assert.deepEqual(errors, [])
-  console.log('PASS: speaker order; no numbered labels or autoplay button; horizontal scrolling only; three desktop cards/one mobile card; next/previous/wrap; hover pauses and leaving resumes autoplay; portraits/details; keyboard/focus; unchanged invited speakers.')
+  console.log('PASS: keynote and invited speaker order, independent controls, portraits/details, responsive layout, wrap, hover pause/resume and keyboard focus.')
 } finally {
   await browser.close()
 }

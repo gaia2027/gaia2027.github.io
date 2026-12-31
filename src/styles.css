@@ -1805,158 +1805,6 @@ p {
   color: var(--blue);
 }
 
-.speaker-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.speaker-grid-six {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-}
-
-.speaker-grid .spotlight-card {
-  margin-left: -1px;
-  padding: 22px;
-}
-
-.keynote-carousel {
-  min-width: 0;
-}
-
-.keynote-carousel-viewport {
-  overflow: hidden;
-}
-
-.keynote-carousel-track {
-  display: flex;
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.keynote-carousel-slide {
-  min-width: 100%;
-}
-
-.keynote-carousel-title {
-  margin: 0;
-  padding: 20px 22px;
-  color: var(--blue);
-  border: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: clamp(18px, 1.32vw, 24px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.keynote-carousel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  margin-top: 24px;
-  font-family: var(--mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.08em;
-}
-
-.keynote-carousel-controls > button {
-  width: 46px;
-  height: 42px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(36, 88, 255, 0.26);
-  border-radius: 14px;
-  cursor: pointer;
-}
-
-.keynote-carousel-controls > button:disabled {
-  color: var(--muted);
-  cursor: default;
-  opacity: 0.42;
-}
-
-.keynote-carousel-dots {
-  display: flex;
-  gap: 8px;
-}
-
-.keynote-carousel-dots button {
-  width: 24px;
-  height: 4px;
-  padding: 0;
-  background: var(--line-dark);
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.keynote-carousel-dots button.is-active {
-  background: var(--blue);
-}
-
-.speaker-portrait {
-  position: relative;
-  aspect-ratio: 1.25;
-  margin-bottom: 25px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 43%, #2458ff 0 16%, transparent 16.5%),
-    radial-gradient(ellipse at 50% 112%, #2458ff 0 39%, transparent 39.5%),
-    linear-gradient(135deg, #e9eff2, #f8fafb);
-  border: 1px solid var(--line);
-}
-
-.speaker-portrait::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px) 0 0 /
-      24px 24px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px)
-      0 0 / 24px 24px;
-}
-
-.speaker-portrait span {
-  position: absolute;
-  z-index: 2;
-  top: 14px;
-  left: 14px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: var(--text-micro);
-}
-
-.speaker-grid h3 {
-  margin: 12px 0 8px;
-  font-size: 23.76px;
-  font-weight: 300;
-  letter-spacing: -0.04em;
-}
-
-.speaker-grid .spotlight-card > p:not(.card-label):not(.speaker-topic) {
-  color: var(--muted);
-  font-size: var(--text-small);
-}
-
-.speaker-topic {
-  margin-top: 22.96px;
-  padding-top: 15px;
-  border-top: 1px solid var(--line);
-  font-size: var(--text-body-small);
-}
-
-.speaker-placeholder {
-  background:
-    radial-gradient(circle at 50% 43%, rgba(36, 88, 255, 0.16) 0 16%, transparent 16.5%),
-    radial-gradient(ellipse at 50% 112%, rgba(36, 88, 255, 0.14) 0 39%, transparent 39.5%),
-    linear-gradient(rgba(36, 88, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(36, 88, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(135deg, #f4f8fb, #ffffff);
-}
-
 .workshop-dates,
 .poster-section,
 .tentative-timetable {
@@ -3520,7 +3368,6 @@ p {
 
   .highlight-grid,
   .principles-grid,
-  .speaker-grid,
   .organization-grid,
   .home-feature-grid,
   .science-highlight-grid,
@@ -3617,7 +3464,6 @@ p {
     padding-bottom: 82px;
   }
 
-  .speaker-grid .spotlight-card,
   .organization-grid article {
     margin: 0 0 -1px;
   }
@@ -4393,19 +4239,6 @@ p {
   }
 }
 
-@media (max-width: 760px) {
-  .keynote-carousel-slide .speaker-grid-six {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .keynote-carousel-controls {
-    justify-content: space-between;
-  }
-
-  .keynote-carousel-dots {
-    display: none;
-  }
-}
 .submission-field .submission-file-picker input { width: 1px; min-height: 0; padding: 0; }
 .submission-file-picker { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px solid rgba(36,88,255,.2); border-radius: 18px; background: rgba(255,255,255,.74); }
 .file-select-button { flex-shrink: 0; padding: 10px 14px; border: 1px solid var(--line-dark); border-radius: 10px; background: #fff; cursor: pointer; font-size: 16px; }
