@@ -1,5 +1,19 @@
 [
   {
+    "name": "Yu Huang",
+    "affiliation": "Tongji University",
+    "topic": "Catastrophic Landslide Dynamics: Multiscale State Evolution and Critical Transitions",
+    "portrait": "assets/speakers/yu-huang.jpeg",
+    "abstract": [
+      "Some landslides arrest within metres of the source, whereas others evolve into rapid flows that travel kilometres. Predicting this divergence requires distinguishing two critical transitions: the onset of slope failure and the onset of sustained flow. Reconstructions of landslides triggered by the 2008 Wenchuan earthquake using smoothed particle hydrodynamics provide a starting point for examining how resistance evolves during motion (Huang et al., 2012, 2014). Two sources of uncertainty enter at different scales. At the slope scale, the probability density evolution method quantifies how variability in seismic loading changes the distribution of the factor of safety over time (Huang and Xiong, 2017). At the grain scale, discrete element simulations incorporating spatially correlated friction, informed by ring shear tests, show that neglecting variability in contact friction can overestimate bulk shear strength (Huang et al., 2026). Resistance also evolves as moving grains entrain bed material. In simulations with an energy-controlled erodible bed, surface velocity increased with erosion depth while the shear band remained in the inertial regime (Zhu et al., 2023). The proposed framework links these transitions through a testable hypothesis: even at the same mean strength, the spatial pattern of shear resistance at failure influences where sustained flow develops. Controlled comparisons of strain localisation, velocity and erosion histories could test this hypothesis."
+    ],
+    "biography": [
+      "Yu Huang is Professor of Engineering Geology and Dean of the College of Civil Engineering at Tongji University, Shanghai. His research asks how the internal state of a slope at failure shapes the motion and destructive potential of a landslide. His early work on landslides triggered by the Wenchuan earthquake reconstructed the paths of rapidly moving debris. He co-authored the 2014 monograph Geo-disaster Modeling and Analysis: An SPH-based Approach. His subsequent work connects uncertainty in earthquake loading at the slope scale with a complementary question at the grain scale: how does variability in friction between individual grains affect the strength of the granular mass?",
+      "As principal investigator, he has led a Key Program project of the National Natural Science Foundation of China (NSFC) on impact loads from rapid, unsteady soil flows and an NSFC Key International Joint Research Project on earthquake-induced failure and flow of submarine sediments. He leads a project under China’s National Key R&D Program on identifying and reducing the risks posed by clusters of rainfall-induced landslides in southeastern China.",
+      "He is a Changjiang Distinguished Professor and a recipient of the National Science Fund for Distinguished Young Scholars. He serves as Deputy Director-General of the International Consortium on Geo-disaster Reduction and founding Editor-in-Chief of Geohazards & Remediation."
+    ]
+  },
+  {
     "name": "Chao-Sheng Tang",
     "affiliation": "Nanjing University",
     "topic": "Soil Monitoring Using Distributed Fiber Optic Sensing Technology",
@@ -46,20 +60,6 @@
     ],
     "biography": [
       "Dr. Yifei Cui currently serves as the Director of the Institute of Geotechnical Engineering, Department of Hydraulic Engineering at Tsinghua University. His research aims to establish a cross-scale framework that predicts the physical and mechanical properties of terrestrial and extraterrestrial geomaterials based on their particle or mineral-scale characteristics. He has published over 60 peer-reviewed papers as the first or corresponding author in prestigious journals including Nature Communications, National Science Review, Science Bulletin, Geophysical Research Letters, Earth and Planetary Science Letters, and Géotechnique. Dr. Cui’s contributions have been recognized with several international awards, including Natural Hazards Mitigation Award from American Geophysical Union (AGU), Richard Wolters Prize from the International Association of Engineering Geology and the Environment (IAEG), the Outstanding Young Scientist Award from the International Consortium on Geo-disaster Reduction (ICGdR). He also serves as Associate Editor for Journal of Geophysical Research: Earth Surface, and Editorial Group Member (Earth Science) of Science Bulletin."
-    ]
-  },
-  {
-    "name": "Yu Huang",
-    "affiliation": "Tongji University",
-    "topic": "Catastrophic Landslide Dynamics: Multiscale State Evolution and Critical Transitions",
-    "portrait": "assets/speakers/yu-huang.jpeg",
-    "abstract": [
-      "Some landslides arrest within metres of the source, whereas others evolve into rapid flows that travel kilometres. Predicting this divergence requires distinguishing two critical transitions: the onset of slope failure and the onset of sustained flow. Reconstructions of landslides triggered by the 2008 Wenchuan earthquake using smoothed particle hydrodynamics provide a starting point for examining how resistance evolves during motion (Huang et al., 2012, 2014). Two sources of uncertainty enter at different scales. At the slope scale, the probability density evolution method quantifies how variability in seismic loading changes the distribution of the factor of safety over time (Huang and Xiong, 2017). At the grain scale, discrete element simulations incorporating spatially correlated friction, informed by ring shear tests, show that neglecting variability in contact friction can overestimate bulk shear strength (Huang et al., 2026). Resistance also evolves as moving grains entrain bed material. In simulations with an energy-controlled erodible bed, surface velocity increased with erosion depth while the shear band remained in the inertial regime (Zhu et al., 2023). The proposed framework links these transitions through a testable hypothesis: even at the same mean strength, the spatial pattern of shear resistance at failure influences where sustained flow develops. Controlled comparisons of strain localisation, velocity and erosion histories could test this hypothesis."
-    ],
-    "biography": [
-      "Yu Huang is Professor of Engineering Geology and Dean of the College of Civil Engineering at Tongji University, Shanghai. His research asks how the internal state of a slope at failure shapes the motion and destructive potential of a landslide. His early work on landslides triggered by the Wenchuan earthquake reconstructed the paths of rapidly moving debris. He co-authored the 2014 monograph Geo-disaster Modeling and Analysis: An SPH-based Approach. His subsequent work connects uncertainty in earthquake loading at the slope scale with a complementary question at the grain scale: how does variability in friction between individual grains affect the strength of the granular mass?",
-      "As principal investigator, he has led a Key Program project of the National Natural Science Foundation of China (NSFC) on impact loads from rapid, unsteady soil flows and an NSFC Key International Joint Research Project on earthquake-induced failure and flow of submarine sediments. He leads a project under China’s National Key R&D Program on identifying and reducing the risks posed by clusters of rainfall-induced landslides in southeastern China.",
-      "He is a Changjiang Distinguished Professor and a recipient of the National Science Fund for Distinguished Young Scholars. He serves as Deputy Director-General of the International Consortium on Geo-disaster Reduction and founding Editor-in-Chief of Geohazards & Remediation."
     ]
   }
 ]

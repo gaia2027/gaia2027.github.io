@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE_PATH ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright')
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const names = ['Matthew Coop', 'Hehua Zhu', 'Wei Wu', 'Catherine O’Sullivan', 'Itai Einav']
-const invitedNames = ['Chao-Sheng Tang', 'Jie Zhang', 'Xia Li', 'Yifei Cui', 'Yu Huang']
+const invitedNames = ['Yu Huang', 'Chao-Sheng Tang', 'Jie Zhang', 'Xia Li', 'Yifei Cui']
 const errors = []
 try {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, reducedMotion: 'reduce' })
